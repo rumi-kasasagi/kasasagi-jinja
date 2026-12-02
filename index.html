@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15264A">
+  <title>かささぎ神社</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="start-screen" class="screen start-screen" aria-labelledby="app-title">
+      <div class="start-art">
+        <img src="assets/anniversary-illustration.png" alt="かささぎるみ 1周年記念イラスト">
+      </div>
+      <div class="start-content">
+        <div class="start-overlay">
+          <p class="eyebrow">✧ 新年のお参り ✧</p>
+          <h1 id="app-title">かささぎ神社</h1>
+          <p class="intro">新年の運勢を占ってみませんか？</p>
+          <p class="categories">健康運・恋愛運・金運・活動運・ゲーム運</p>
+          <button id="draw-button" class="primary-button">おみくじを引く</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="animation-screen" class="screen animation-screen hidden" aria-live="polite">
+  <h2>運勢を占っています…</h2>
+
+  <div class="golden-glow" aria-hidden="true"></div>
+
+  <div class="fortune-box" aria-hidden="true">
+    <img
+      src="assets/omikuji/fortune-box.png"
+      class="fortune-box-image"
+      alt=""
+    >
+    <div class="stick">御</div>
+  </div>
+
+  <p id="animation-message">おみくじ箱を振っています…</p>
+</section>
+
+    <section id="result-screen" class="screen result-screen hidden" aria-live="polite">
+      <div id="result-content"></div>
+      <button id="redraw-button" class="primary-button">もう一度おみくじを引く</button>
+<div class="share-area">
+  <button id="save-image-button" class="share-button">
+    結果画像を保存
+  </button>
+
+  <button id="share-x-button" class="share-button">
+    𝕏 結果をシェアする
+  </button>
+</div>
+      <button id="home-button" class="secondary-button">スタート画面へ戻る</button>
+    </section>
+<footer class="app-footer">
+  <p>✦ 制作者：かささぎ るみ</p>
+  <a
+    href="https://x.com/Rumi_Kasasagi"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Xで活動情報をチェックする ↗
+  </a>
+</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

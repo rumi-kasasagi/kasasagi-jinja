@@ -1,0 +1,690 @@
+:root {
+  --navy: #15264A;
+  --gold: #D4AF37;
+  --washi: #F5EFE3;
+  --red: #8C3A42;
+  --ink: #30291f;
+  --champagne: #EBD18A;
+  --cream: #F5E8C4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--washi);
+  background-image:
+    radial-gradient(circle at 0 0, transparent 18px, rgba(21,38,74,.045) 19px, transparent 20px),
+    radial-gradient(circle at 20px 17px, transparent 18px, rgba(21,38,74,.045) 19px, transparent 20px);
+  background-size: 40px 35px;
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+/* アプリ本体 */
+.app-shell {
+  position: relative;
+  width: min(100%, 500px);
+  min-height: 100svh;
+  margin: 0 auto;
+  background: var(--navy);
+  border-left: 1px solid rgba(212,175,55,.55);
+  border-right: 1px solid rgba(212,175,55,.55);
+ box-shadow: 0 12px 50px rgba(35,30,20,.18);
+}
+
+.screen {
+  min-height: 100svh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* スタート画面 */
+.start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 0;
+  background: var(--navy);
+}
+
+/* イラスト：枠なし */
+.start-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: 58svh;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  background: var(--navy);
+}
+
+.start-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 58svh;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+}
+
+/* タイトル・説明 */
+.start-content {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: .8rem 1.25rem 2.5rem;
+  background: var(--navy);
+}
+
+.start-overlay {
+  width: 100%;
+  padding: .3rem 1.25rem 1.5rem;
+  text-align: center;
+  color: var(--cream);
+}
+
+.eyebrow {
+  margin: .25rem 0 .5rem;
+  color: var(--gold);
+  letter-spacing: .12em;
+}
+
+h1 {
+  margin: .25em 0;
+  color: var(--champagne);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+.intro {
+  margin: .65rem 0;
+  color: var(--cream);
+  font-size: 1.05rem;
+}
+
+.categories {
+  margin: .6rem 0;
+  color: #D8C9A6;
+  font-size: .9rem;
+  opacity: .95;
+}
+
+/* ボタン */
+.primary-button,
+.secondary-button {
+  display: block;
+  width: min(100%, 420px);
+  min-height: 68px;
+  margin: 1.5rem auto 0;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.primary-button {
+  color: var(--navy);
+  border: 2px solid var(--gold);
+  background: linear-gradient(
+    135deg,
+    #FFF3CF,
+    #EBD18A,
+    #D4AF37
+  );
+  box-shadow:
+    0 5px 14px rgba(0,0,0,.22),
+    inset 0 1px 2px rgba(255,255,255,.8);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+}
+
+.primary-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 7px rgba(0,0,0,.2);
+}
+
+.secondary-button {
+  color: var(--champagne);
+  border: 1px solid var(--gold);
+  background: transparent;
+}
+
+/* おみくじアニメーション */
+.animation-screen {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  color: white;
+  text-align: center;
+  background: radial-gradient(circle, #304b75, var(--navy));
+}
+
+.fortune-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 180px;
+  margin: 2rem auto;
+  border: 5px solid var(--gold);
+  border-radius: 1rem;
+  color: var(--gold);
+  background: #754c2b;
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+
+.box-front {
+  padding: 1rem;
+  border: 2px solid #d6b66a;
+}
+
+.stick {
+  position: absolute;
+  top: -45px;
+  font-size: 2.5rem;
+  opacity: 0;
+}
+
+.animation-screen.shake .fortune-box {
+  animation: shake .75s ease-in-out 2;
+}
+
+.animation-screen.pop .stick {
+  animation: pop .8s ease-out forwards;
+}
+
+@keyframes shake {
+  0%,100% { transform: rotate(0); }
+  20% { transform: rotate(-7deg); }
+  40% { transform: rotate(7deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(35px); }
+  75% { opacity: 1; transform: translateY(-75px); }
+  100% { opacity: 1; transform: translateY(-65px); }
+}
+
+/* 結果画面 */
+.result-screen {
+  padding: 1rem;
+  background: var(--washi);
+}
+
+#result-content {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.result-screen h2,
+.result-screen h3 {
+  color: var(--navy);
+}
+
+.result-screen .overall {
+  padding: 1.5rem;
+  border: 2px solid var(--gold);
+  border-radius: 1.25rem;
+  text-align: center;
+  background: #fffaf0;
+}
+
+.result-screen .rank {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--red);
+}
+
+.result-screen .fortune-card {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #d8c7a7;
+  border-radius: 1rem;
+  background: #fffaf3;
+}
+
+/* PC表示 */
+@media (min-width: 760px) {
+  .app-shell {
+    width: min(100%, 500px);
+  }
+
+  .start-art {
+    max-height: 58svh;
+  }
+
+  .start-art img {
+    max-height: 58svh;
+  }
+
+  .start-content {
+    padding-bottom: 3rem;
+  }
+
+  .result-screen {
+    padding: 2rem;
+  }
+}
+
+/* スマホ表示 */
+@media (max-width: 759px) {
+  body {
+    background: var(--navy);
+  }
+
+  .app-shell {
+    width: 100%;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* 小さめのスマホ */
+@media (max-width: 420px) {
+  .start-art {
+    max-height: 48svh;
+  }
+
+  .start-art img {
+    max-height: 48svh;
+  }
+
+  .start-content {
+    padding: .6rem 1rem 2rem;
+  }
+
+  .start-overlay {
+    padding: .2rem .25rem 1rem;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+}
+
+/* おみくじの紙が開く演出 */
+
+.fortune-paper {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 170px;
+  margin: -25px auto 0;
+  color: var(--red);
+  background: #fffaf0;
+  border: 2px solid var(--gold);
+  border-radius: 5px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  writing-mode: vertical-rl;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  animation: paper-open .7s ease-out forwards;
+}
+
+@keyframes paper-open {
+  0% {
+    opacity: 0;
+    transform: scaleY(.05) translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+/* ========================================
+   結果画面：ネイビー統一デザイン
+======================================== */
+
+.result-screen {
+  min-height: 100svh;
+  padding: 2rem 1.25rem;
+  color: var(--cream);
+  background: var(--navy);
+}
+
+/* 結果全体 */
+#result-content {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* 総合運 */
+.result-screen .overall {
+  padding: 1.5rem 1rem 2rem;
+  border: none;
+  border-radius: 0;
+  text-align: center;
+  color: var(--cream);
+  background: transparent;
+  border-bottom: 1px solid rgba(212,175,55,.55);
+}
+
+.result-screen .overall h2 {
+  color: var(--gold);
+  font-size: 1.15rem;
+  letter-spacing: .12em;
+}
+
+.result-screen .overall .rank {
+  margin: 1rem 0;
+  color: var(--champagne);
+  font-size: 3.2rem;
+}
+
+/* カテゴリー別 */
+.result-screen .fortune-card {
+  margin: 0;
+  padding: 1.35rem .75rem;
+  border: none;
+  border-bottom: 1px solid rgba(212,175,55,.35);
+  border-radius: 0;
+  color: var(--cream);
+  background: transparent;
+}
+
+.result-screen .fortune-card h3 {
+  margin: 0 0 .5rem;
+  color: var(--gold);
+  font-size: 1.05rem;
+}
+
+.result-screen .fortune-card .rank {
+  margin: .4rem 0;
+  color: var(--champagne);
+  font-size: 2rem;
+}
+
+.result-screen .fortune-card p:last-child {
+  margin-bottom: 0;
+  color: var(--cream);
+  line-height: 1.8;
+}
+
+/* ボタン */
+.result-screen .primary-button {
+  margin-top: 2rem;
+}
+
+.result-screen .secondary-button {
+  margin-top: 1rem;
+}
+
+/* ========================================
+   オリジナルおみくじ箱
+======================================== */
+
+.fortune-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(78vw, 300px);
+  height: 300px;
+
+  margin: 1rem auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.fortune-box-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* おみくじ棒 */
+.fortune-box .stick {
+  z-index: 2;
+}
+
+/* ========================================
+   おみくじ棒の飛び出し演出
+======================================== */
+
+.fortune-box .stick {
+  position: absolute;
+  z-index: 2;
+
+  top: 12%;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 115px;
+
+  color: #8C3A42;
+  background: linear-gradient(
+    90deg,
+    #B58A42,
+    #FFF0B5,
+    #D4AF37,
+    #FFF0B5,
+    #B58A42
+  );
+
+  border: 1px solid #A47B2D;
+  border-radius: 4px;
+
+  font-size: 13px;
+  font-weight: bold;
+  writing-mode: vertical-rl;
+
+  opacity: 0;
+  transform: translate(-50%, 25px) rotate(0deg);
+}
+
+/* 飛び出す動き */
+.animation-screen.pop .fortune-box .stick {
+  animation: stick-pop 1s cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+@keyframes stick-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 25px) rotate(0deg);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -65px) rotate(-18deg);
+  }
+
+  65% {
+    transform: translate(-50%, -100px) rotate(12deg);
+  }
+
+  82% {
+    transform: translate(-50%, -88px) rotate(7deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -95px) rotate(9deg);
+  }
+}
+
+/* ========================================
+   金色の光エフェクト
+======================================== */
+
+.animation-screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.golden-glow {
+  position: absolute;
+  z-index: -1;
+
+  top: 45%;
+  left: 50%;
+
+  width: 260px;
+  height: 260px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 220, 130, .35) 0%,
+    rgba(212, 175, 55, .18) 35%,
+    rgba(212, 175, 55, 0) 72%
+  );
+
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.5);
+  pointer-events: none;
+}
+
+/* 箱が揺れている間、光が徐々に強くなる */
+.animation-screen.shake .golden-glow {
+  animation: glow-charge 1.5s ease-in-out forwards;
+}
+
+/* 棒が飛び出す瞬間に光が強く輝く */
+.animation-screen.pop .golden-glow {
+  animation: glow-burst .9s ease-out forwards;
+}
+
+@keyframes glow-charge {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.5);
+  }
+
+  50% {
+    opacity: .5;
+    transform: translate(-50%, -50%) scale(.85);
+  }
+
+  100% {
+    opacity: .85;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes glow-burst {
+  0% {
+    opacity: .85;
+    transform: translate(-50%, -50%) scale(.8);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+}
+
+/* ========================================
+   フッター・Xリンク
+======================================== */
+
+.app-footer {
+  padding: 1.5rem 1rem 2rem;
+  text-align: center;
+  color: var(--cream);
+  background: var(--navy);
+  font-size: .8rem;
+}
+
+.app-footer p {
+  margin: 0 0 .6rem;
+  color: var(--champagne);
+}
+
+.app-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity .2s;
+}
+
+.app-footer a:hover {
+  opacity: .7;
+  text-decoration: underline;
+}
+
+/* ========================================
+   SNS共有ボタン
+======================================== */
+
+.share-area {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 1.5rem auto;
+}
+
+.share-button {
+  width: 100%;
+  min-height: 58px;
+  padding: .9rem 1rem;
+
+  color: var(--champagne);
+  background: rgba(255,255,255,.06);
+
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.share-button:hover {
+  background: rgba(212,175,55,.15);
+  transform: translateY(-2px);
+}
+
+.share-button:active {
+  transform: translateY(1px);
+}
