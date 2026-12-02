@@ -470,7 +470,7 @@ h1 {
 
 /* おみくじ棒 */
 .fortune-box .stick {
-  z-index: 2;
+  z-index: 0;
 }
 
 /* ========================================
@@ -480,7 +480,7 @@ h1 {
 /* おみくじ棒 */
 .fortune-box .stick {
   position: absolute;
-  z-index: 2;
+  z-index: 0;
   top: 35%;
   left: 50%;
 
