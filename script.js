@@ -230,12 +230,6 @@ async function playAnimation() {
 
   animationScreen.classList.remove('shake', 'pop', 'reveal');
 
-  const oldPaper = animationScreen.querySelector('.fortune-paper');
-
-  if (oldPaper) {
-    oldPaper.remove();
-  }
-
   void animationScreen.offsetWidth;
 
   showScreen(animationScreen);
@@ -247,22 +241,15 @@ async function playAnimation() {
 
   await wait(1500);
 
-  // 棒が飛び出す
+  // 紙が箱から出てくる
   animationScreen.classList.remove('shake');
   animationScreen.classList.add('pop');
 
   animationMessage.textContent = 'おみくじを引いています…';
 
-  await wait(800);
+  await wait(1000);
 
-  // おみくじが開く
-  const paper = document.createElement('div');
-
-  paper.className = 'fortune-paper';
-  paper.textContent = '御神籤';
-
-  animationScreen.appendChild(paper);
-
+  // 紙が開く
   animationScreen.classList.add('reveal');
 
   animationMessage.textContent = '今年の運勢は……？';
@@ -270,7 +257,6 @@ async function playAnimation() {
   await wait(900);
 
 }
-
 
 // ========================================
 // ⑧ 結果表示
