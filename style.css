@@ -757,3 +757,103 @@ h1 {
   -webkit-touch-callout: none;
   pointer-events: auto;
 }
+
+/* ========================================
+   かささぎ神社：おみくじの紙が出てくる演出
+======================================== */
+
+/* 箱の中に配置する紙 */
+.fortune-slip {
+  position: absolute;
+  z-index: 3;
+  top: 24%;
+  left: 50%;
+
+  width: 150px;
+  height: 190px;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translate(-50%, 45px) scale(.25, .12);
+  transform-origin: center bottom;
+}
+
+/* 紙本体 */
+.fortune-slip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: var(--red);
+  background: #fffaf0;
+
+  border: 2px solid var(--gold);
+  border-radius: 5px;
+
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+
+  transform: scaleX(.25);
+  transform-origin: center bottom;
+}
+
+/* 紙の文字 */
+.fortune-slip-inner span {
+  color: var(--red);
+  font-size: 1.7rem;
+  font-weight: 800;
+  writing-mode: vertical-rl;
+}
+
+/* 紙が箱から上昇 */
+.animation-screen.pop .fortune-slip {
+  animation: slip-rise 1s cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+@keyframes slip-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 45px) scale(.25, .12);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(-50%, 10px) scale(.25, .35);
+  }
+
+  75% {
+    transform: translate(-50%, -65px) scale(.35, .75);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -85px) scale(.4, 1);
+  }
+}
+
+/* 紙が横に広がる */
+.animation-screen.reveal .fortune-slip-inner {
+  animation: slip-unfold .8s cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+@keyframes slip-unfold {
+  0% {
+    transform: scaleX(.25);
+  }
+
+  65% {
+    transform: scaleX(1.08);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* 箱が揺れている間は紙を隠す */
+.animation-screen.shake .fortune-slip {
+  opacity: 0;
+}
