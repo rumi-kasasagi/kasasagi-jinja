@@ -765,7 +765,7 @@ h1 {
 /* 箱の中に配置する紙 */
 .fortune-slip {
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   top: 24%;
   left: 50%;
 
