@@ -573,7 +573,7 @@ h1 {
 .fortune-slip {
   position: absolute;
   z-index: 2;
-  top: 24%;
+  top: 15%;
   left: 50%;
 
   width: 150px;
