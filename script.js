@@ -228,33 +228,37 @@ function wait(ms) {
 
 async function playAnimation() {
 
-  animationScreen.classList.remove('shake', 'pop', 'reveal');
+animationScreen.classList.remove('shake', 'pop', 'reveal');
 
-  void animationScreen.offsetWidth;
+void animationScreen.offsetWidth;
 
-  showScreen(animationScreen);
+showScreen(animationScreen);
 
-  // 箱を振る
-  animationMessage.textContent = 'おみくじ箱を振っています…';
+// 箱を振る
+animationMessage.textContent = 'おみくじ箱を振っています…';
 
-  animationScreen.classList.add('shake');
+animationScreen.classList.add('shake');
 
-  await wait(1500);
+await wait(2000);
 
-  // 紙が箱から出てくる
-  animationScreen.classList.remove('shake');
-  animationScreen.classList.add('pop');
+// 紙が箱から出てくる前に少し間を置く
+animationScreen.classList.remove('shake');
 
-  animationMessage.textContent = 'おみくじを引いています…';
+await wait(250);
 
-  await wait(1000);
+// 紙が箱から出てくる
+animationScreen.classList.add('pop');
 
-  // 紙が開く
-  animationScreen.classList.add('reveal');
+animationMessage.textContent = 'おみくじを引いています…';
 
-  animationMessage.textContent = '今年の運勢は……？';
+await wait(1500);
 
-  await wait(900);
+// 紙が開く
+animationScreen.classList.add('reveal');
+
+animationMessage.textContent = '今年の運勢は……？';
+
+await wait(1200);
 
 }
 
