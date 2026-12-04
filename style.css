@@ -409,6 +409,11 @@ h1 {
   pointer-events: none;
 }
 
+/* 箱を振る演出 */
+.animation-screen.shake .fortune-box {
+  animation: shake 1.5s ease-in-out;
+}
+
 /* ========================================
    金色の光エフェクト
 ======================================== */
