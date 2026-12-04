@@ -377,7 +377,7 @@ h1 {
   position: relative;
   display: block;
   width: min(78vw, 300px);
-  height: 300px;
+  aspect-ratio: 1299 / 1211;
   margin: 1rem auto;
   border: none;
   background: transparent;
@@ -580,14 +580,11 @@ h1 {
   z-index: 2;
   top: 15%;
   left: 50%;
-
-  width: 150px;
-  height: 190px;
-
+  width: 50%;
+  height: 68%;
   opacity: 0;
   pointer-events: none;
-
-  transform: translate(-50%, 45px) scale(.25, .12);
+  transform: translate(-50%, 24%) scale(.25, .12);
   transform-origin: center bottom;
 }
 
@@ -596,18 +593,13 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 100%;
   height: 100%;
-
   color: var(--red);
   background: #fffaf0;
-
   border: 2px solid var(--gold);
   border-radius: 5px;
-
   box-shadow: 0 8px 24px rgba(0,0,0,.3);
-
   transform: scaleX(.25);
   transform-origin: center bottom;
 }
@@ -628,21 +620,18 @@ h1 {
 @keyframes slip-rise {
   0% {
     opacity: 0;
-    transform: translate(-50%, 45px) scale(.25, .12);
+    transform: translate(-50%, 24%) scale(.25, .12);
   }
-
   35% {
     opacity: 1;
-    transform: translate(-50%, 10px) scale(.25, .35);
+    transform: translate(-50%, 5%) scale(.25, .35);
   }
-
   75% {
-    transform: translate(-50%, -65px) scale(.35, .75);
+    transform: translate(-50%, -34%) scale(.35, .75);
   }
-
   100% {
     opacity: 1;
-    transform: translate(-50%, -85px) scale(.4, 1);
+    transform: translate(-50%, -45%) scale(.4, 1);
   }
 }
 
@@ -655,11 +644,9 @@ h1 {
   0% {
     transform: scaleX(.25);
   }
-
   65% {
     transform: scaleX(1.08);
   }
-
   100% {
     transform: scaleX(1);
   }
