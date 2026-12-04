@@ -411,7 +411,7 @@ h1 {
 
 /* 箱を振る演出 */
 .animation-screen.shake .fortune-box {
-  animation: shake 1.5s ease-in-out;
+  animation: shake 2s ease-in-out;
 }
 
 /* ========================================
@@ -450,7 +450,7 @@ h1 {
 
 /* 箱が揺れている間、光が徐々に強くなる */
 .animation-screen.shake .golden-glow {
-  animation: glow-charge 1.5s ease-in-out forwards;
+  animation: glow-charge 2s ease-in-out forwards;
 }
 
 /* 棒が飛び出す瞬間に光が強く輝く */
@@ -614,7 +614,7 @@ h1 {
 
 /* 紙が箱から上昇 */
 .animation-screen.pop .fortune-slip {
-  animation: slip-rise 1s cubic-bezier(.2,.8,.3,1) forwards;
+  animation: slip-rise 1.5s cubic-bezier(.2,.8,.3,1) forwards;
 }
 
 @keyframes slip-rise {
@@ -637,7 +637,7 @@ h1 {
 
 /* 紙が横に広がる */
 .animation-screen.reveal .fortune-slip-inner {
-  animation: slip-unfold .8s cubic-bezier(.2,.8,.3,1) forwards;
+  animation: slip-unfold 1.2s cubic-bezier(.2,.8,.3,1) forwards;
 }
 
 @keyframes slip-unfold {
