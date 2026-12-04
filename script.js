@@ -258,7 +258,7 @@ animationScreen.classList.add('reveal');
 
 animationMessage.textContent = '今年の運勢は……？';
 
-await wait(1200);
+await wait(1800);
 
 }
 
