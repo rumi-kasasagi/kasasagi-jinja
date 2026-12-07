@@ -580,7 +580,7 @@ h1 {
   z-index: 2;
   top: 15%;
   left: 50%;
-  width: 50%;
+  width: 55%;
   height: 68%;
   opacity: 0;
   pointer-events: none;
@@ -620,18 +620,18 @@ h1 {
 @keyframes slip-rise {
   0% {
     opacity: 0;
-    transform: translate(-50%, 24%) scale(.25, .12);
+    transform: translate(-50%, 24%) scale(.30, .12);
   }
   35% {
     opacity: 1;
-    transform: translate(-50%, 5%) scale(.25, .35);
+    transform: translate(-50%, 5%) scale(.30, .35);
   }
   75% {
-    transform: translate(-50%, -34%) scale(.35, .75);
+    transform: translate(-50%, -34%) scale(.42, .75);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -45%) scale(.4, 1);
+    transform: translate(-50%, -45%) scale(.48, 1);
   }
 }
 
