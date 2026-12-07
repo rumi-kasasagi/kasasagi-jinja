@@ -233,15 +233,15 @@ h1 {
 /* PC表示 */
 @media (min-width: 760px) {
   .app-shell {
-    width: min(100%, 500px);
+    width: min(100%, 680px);
   }
 
   .start-art {
-    max-height: 58svh;
+    max-height: 65svh;
   }
 
   .start-art img {
-    max-height: 58svh;
+    max-height: 65svh;
   }
 
   .start-content {
@@ -249,7 +249,19 @@ h1 {
   }
 
   .result-screen {
-    padding: 2rem;
+    padding: 2.5rem;
+  }
+
+  #result-content {
+    max-width: 580px;
+  }
+
+  .fortune-box {
+    width: min(78vw, 380px);
+  }
+
+  .share-area {
+    max-width: 500px;
   }
 }
 
