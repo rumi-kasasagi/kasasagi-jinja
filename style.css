@@ -263,8 +263,39 @@ h1 {
   .share-area {
     max-width: 600px;
   }
-}
 
+  /* 結果画面の文字サイズ */
+  .result-screen .overall h2 {
+    font-size: 1.3rem;
+  }
+
+  .result-screen .overall .rank {
+    font-size: 3.6rem;
+  }
+
+  .result-screen .fortune-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .result-screen .fortune-card .rank {
+    font-size: 2.2rem;
+  }
+
+  .result-screen .fortune-card p:last-child {
+    font-size: 1.1rem;
+    line-height: 1.9;
+  }
+
+  /* ボタン */
+  .result-screen .primary-button,
+  .result-screen .secondary-button {
+    font-size: 1.2rem;
+  }
+
+  .share-button {
+    font-size: 1.1rem;
+  }
+}
 /* スマホ表示 */
 @media (max-width: 759px) {
   body {
