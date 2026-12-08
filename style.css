@@ -51,16 +51,25 @@ button {
   display: none !important;
 }
 
-/* スタート画面 */
-.start-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  padding: 0;
-  background: var(--navy);
-}
+  /* スタート画面の文字サイズ */
+  .eyebrow {
+    font-size: 1.3rem;
+    letter-spacing: .15em;
+  }
 
+  .start-overlay h1 {
+    font-size: 3.8rem;
+  }
+
+  .intro {
+    font-size: 1.4rem;
+    line-height: 1.9;
+  }
+
+  .categories {
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
 /* イラスト：枠なし */
 .start-art {
   display: flex;
