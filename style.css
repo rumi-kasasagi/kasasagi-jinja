@@ -708,3 +708,10 @@ h1 {
 .animation-screen.shake .fortune-slip {
   opacity: 0;
 }
+
+/* スマホ：スタート画面のタイトルだけ小さくする */
+@media (max-width: 759px) {
+  .start-overlay h1 {
+    font-size: 2.8rem;
+  }
+}
