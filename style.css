@@ -240,7 +240,7 @@ h1 {
 }
 
 /* PC表示 */
-@media (min-width: 760px) {
+@media (min-width: 1024px) {
   .app-shell {
     width: min(100%, 800px);
   }
@@ -306,7 +306,7 @@ h1 {
   }
 }
 /* スマホ表示 */
-@media (max-width: 759px) {
+@media (max-width: 1023px) {
   body {
     background: var(--navy);
   }
