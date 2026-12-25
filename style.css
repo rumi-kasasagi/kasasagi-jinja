@@ -723,3 +723,92 @@ h1 {
     }
   }
 }
+
+/* PC専用：おみくじの紙と案内文の重なりを防止 */
+@media (min-width: 1024px) {
+
+  .animation-screen {
+    gap: 2rem;
+    padding: 3rem 2rem;
+  }
+
+  .fortune-box {
+    width: 220px;
+    margin: 1rem auto;
+  }
+
+  .fortune-slip {
+    top: 22%;
+    width: 45%;
+    height: 50%;
+  }
+
+  .animation-screen.pop .fortune-slip {
+    animation: pc-slip-rise-safe 1.5s ease-out forwards !important;
+  }
+
+  @keyframes pc-slip-rise-safe {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 15%) scale(.25, .12);
+    }
+
+    35% {
+      opacity: 1;
+      transform: translate(-50%, 5%) scale(.35, .3);
+    }
+
+    75% {
+      transform: translate(-50%, -8%) scale(.45, .6);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -12%) scale(.5, .7);
+    }
+  }
+}
+
+/* ========================================
+   PC専用：案内文とおみくじの紙の重なりを修正
+======================================== */
+@media (min-width: 1024px) {
+
+  /* おみくじ箱と紙を背面に配置 */
+  .fortune-box {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 案内文を紙より手前に配置 */
+  .animation-screen > *:not(.fortune-box):not(.golden-glow) {
+    position: relative;
+    z-index: 5;
+  }
+
+  /* 紙の上昇を少しだけ抑える */
+  .animation-screen.pop .fortune-slip {
+    animation: pc-slip-final 1.5s ease-out forwards !important;
+  }
+
+  @keyframes pc-slip-final {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 15%) scale(.25, .12);
+    }
+
+    35% {
+      opacity: 1;
+      transform: translate(-50%, 5%) scale(.35, .3);
+    }
+
+    75% {
+      transform: translate(-50%, -5%) scale(.45, .6);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translate(-50%, 0%) scale(.5, .7);
+    }
+  }
+}
