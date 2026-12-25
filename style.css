@@ -680,3 +680,46 @@ h1 {
 .animation-screen.shake .fortune-slip {
   opacity: 0;
 }
+
+/* ========================================
+   PC専用：おみくじアニメーションの重なり防止
+======================================== */
+@media (min-width: 1024px) {
+
+  .animation-screen {
+    gap: 2rem;
+    padding: 3rem 2rem;
+  }
+
+  .fortune-box {
+    width: min(50vw, 240px);
+    margin: 1.5rem auto;
+  }
+
+  .fortune-slip {
+    top: 20%;
+    height: 60%;
+  }
+
+  .animation-screen.pop .fortune-slip {
+    animation: pc-slip-rise 1.5s cubic-bezier(.2,.8,.3,1) forwards;
+  }
+
+  @keyframes pc-slip-rise {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 24%) scale(.40, .12);
+    }
+    35% {
+      opacity: 1;
+      transform: translate(-50%, 5%) scale(.40, .35);
+    }
+    75% {
+      transform: translate(-50%, -20%) scale(.65, .75);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -25%) scale(.80, 1);
+    }
+  }
+}
