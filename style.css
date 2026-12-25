@@ -220,6 +220,63 @@ h1 {
   background: #fffaf3;
 }
 
+/* PC表示 */
+@media (min-width: 1024px) {
+
+  /* ここに既存のPC用設定 */
+
+  /* スタート画面の文字サイズ */
+  .eyebrow {
+    font-size: 1.3rem;
+    letter-spacing: .15em;
+  }
+
+  .start-overlay h1 {
+    font-size: 3.8rem;
+  }
+
+  .intro {
+    font-size: 1.4rem;
+    line-height: 1.9;
+  }
+
+  .categories {
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+
+  /* 結果画面の文字サイズ */
+  .result-screen .overall h2 {
+    font-size: 1.4rem;
+  }
+
+  .result-screen .overall .rank {
+    font-size: 3.8rem;
+  }
+
+  .result-screen .fortune-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .result-screen .fortune-card .rank {
+    font-size: 2.4rem;
+  }
+
+  .result-screen .fortune-card p:last-child {
+    font-size: 1.25rem;
+    line-height: 2;
+  }
+  
+  /* ボタン */
+  .result-screen .primary-button,
+  .result-screen .secondary-button {
+    font-size: 1.2rem;
+  }
+
+  .share-button {
+    font-size: 1.1rem;
+  }
+}
 /* スマホ表示 */
 @media (max-width: 1023px) {
   body {
@@ -623,94 +680,3 @@ h1 {
 .animation-screen.shake .fortune-slip {
   opacity: 0;
 }
-
-
-/* ========================================
-   PC表示：画面幅1024px以上
-======================================== */
-@media (min-width: 1024px) {
-
-  /* アプリ全体 */
-  .app-shell {
-    width: min(100%, 800px);
-  }
-
-  /* スタート画面 */
-  .start-art,
-  .start-art img {
-    max-height: 70svh;
-  }
-
-  .start-content {
-    padding-bottom: 3rem;
-  }
-
-  .eyebrow {
-    font-size: 1.3rem;
-    letter-spacing: .15em;
-  }
-
-  .start-overlay h1 {
-    font-size: 3.8rem;
-  }
-
-  .intro {
-    font-size: 1.4rem;
-    line-height: 1.9;
-  }
-
-  .categories {
-    font-size: 1.15rem;
-    line-height: 1.8;
-  }
-
-  /* 結果画面 */
-  .result-screen {
-    padding: 3rem;
-  }
-
-  #result-content {
-    max-width: 680px;
-  }
-
-  .result-screen .overall h2 {
-    font-size: 1.4rem;
-  }
-
-  .result-screen .overall .rank {
-    font-size: 3.8rem;
-  }
-
-  .result-screen .fortune-card h3 {
-    font-size: 1.35rem;
-  }
-
-  .result-screen .fortune-card .rank {
-    font-size: 2.4rem;
-  }
-
-  .result-screen .fortune-card p:last-child {
-    font-size: 1.25rem;
-    line-height: 2;
-  }
-
-  /* おみくじ箱 */
-  .fortune-box {
-    width: min(78vw, 450px);
-  }
-
-  /* ボタン・SNS共有 */
-  .result-screen .primary-button,
-  .result-screen .secondary-button {
-    font-size: 1.2rem;
-  }
-
-  .share-area {
-    max-width: 600px;
-  }
-
-  .share-button {
-    font-size: 1.1rem;
-  }
-}
-
