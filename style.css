@@ -51,25 +51,6 @@ button {
   display: none !important;
 }
 
-  /* スタート画面の文字サイズ */
-  .eyebrow {
-    font-size: 1.3rem;
-    letter-spacing: .15em;
-  }
-
-  .start-overlay h1 {
-    font-size: 3.8rem;
-  }
-
-  .intro {
-    font-size: 1.4rem;
-    line-height: 1.9;
-  }
-
-  .categories {
-    font-size: 1.15rem;
-    line-height: 1.8;
-  }
 /* イラスト：枠なし */
 .start-art {
   display: flex;
@@ -241,36 +222,27 @@ h1 {
 
 /* PC表示 */
 @media (min-width: 1024px) {
-  .app-shell {
-    width: min(100%, 800px);
+
+  /* ここに既存のPC用設定 */
+
+  /* スタート画面の文字サイズ */
+  .eyebrow {
+    font-size: 1.3rem;
+    letter-spacing: .15em;
   }
 
-  .start-art {
-    max-height: 70svh;
+  .start-overlay h1 {
+    font-size: 3.8rem;
   }
 
-  .start-art img {
-    max-height: 70svh;
+  .intro {
+    font-size: 1.4rem;
+    line-height: 1.9;
   }
 
-  .start-content {
-    padding-bottom: 3rem;
-  }
-
-  .result-screen {
-    padding: 3rem;
-  }
-
-  #result-content {
-    max-width: 680px;
-  }
-
-  .fortune-box {
-    width: min(78vw, 450px);
-  }
-
-  .share-area {
-    max-width: 600px;
+  .categories {
+    font-size: 1.15rem;
+    line-height: 1.8;
   }
 
   /* 結果画面の文字サイズ */
